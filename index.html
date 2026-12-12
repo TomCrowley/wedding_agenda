@@ -124,14 +124,14 @@ const GROUPS=[
   {who:["Cole","Ethan","Logan","Ash"],times:[860,930]}, // wedding party
   {who:[],times:[840,885]}, // Hunt family
   {who:[],times:[920]},     // Hunt friends
-  {who:[],times:[930]}      // MOG, aunts, uncles
+  {who:["Jen"],times:[930]}      // MOG, aunts, uncles
 ];
 // time -> names listed on that line
 const NAMED={740:["Jeff","Cole","Ethan","Logan","Ash"],765:["Jen","Christie","Mel","Jeff"],825:["Tom","Lochlan","Aria","Jen P.","Katie"],885:["Erik","Jan","Debra","Paul"],910:["Lystads","Furnsinns"]};
 const $=id=>document.getElementById(id);
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-Object.keys(PEOPLE).forEach(n=>$('who').add(new Option(n,n)));
+Object.keys(PEOPLE).forEach(n=>$('who').add(new Option(n==="Jen"?"Jen (Mother of the Groom)":n,n)));
 $('who').value=get('who')||'';
 const clock=()=>{const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date()).split(':');return +p[0]*60+ +p[1]};
 const t12=m=>((Math.floor(m/60)+11)%12+1)+':'+String(m%60).padStart(2,'0');
