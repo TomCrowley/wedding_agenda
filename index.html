@@ -144,6 +144,7 @@ $('check').onclick=()=>{
   if(!navigator.geolocation){out.textContent='This phone cannot share location.';return}
   out.textContent='Finding you…';
   navigator.geolocation.getCurrentPosition(pos=>{
+    if(pos.coords.accuracy>500){out.textContent="🤨 Your phone is only sharing a rough location. iPhone: Settings → Privacy & Security → Location Services → Safari Websites (or your browser) → turn on Precise Location. Android: Settings → Apps → your browser → Permissions → Location → Use precise location. Then tap the button again.";return}
     const here=[pos.coords.latitude,pos.coords.longitude],slack=(RADIUS_M+Math.min(pos.coords.accuracy,500))/1609.34;
     const d={};for(const[k,c]of Object.entries(PLACES))if(c)d[k]=miles(here,c);
     const at=Object.keys(d).filter(k=>d[k]<=slack).sort((a,b)=>d[a]-d[b])[0],want=expected();
