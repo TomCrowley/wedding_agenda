@@ -104,8 +104,11 @@ function tick(){
   items.forEach(e=>{const t=+e.dataset.t;e.classList.toggle('now',live&&t===cur);e.classList.toggle('past',day>'2026-12-12'||(live&&t<cur))});
   let msg=fmt(m)+(m<720?' AM':' PM')+' Central';
   if(!live) msg+=' · Itinerary is for Sat, Dec 12';
-  else if(next!==Infinity){const d=next-m;msg+=' · Next: '+fmt(next)+' (in '+(d>=60?Math.floor(d/60)+'h ':'')+(d%60)+'m)';}
-  else msg+=' · Last item reached';
+  else{
+    const mine=window.myTimes, up=mine&&mine.size?Math.min(...[...mine].filter(t=>t>=m)):next;
+    if(up!==Infinity){const d=up-m;msg+=(mine&&mine.size?' · Your next: ':' · Next: ')+fmt(up)+(d?' (in '+(d>=60?Math.floor(d/60)+'h ':'')+(d%60)+'m)':' (now)');}
+    else msg+=mine&&mine.size?' · No more lines list you by name':' · Last item reached';
+  }
   document.getElementById('nowbar').textContent=msg;
 }
 tick();setInterval(tick,10000);document.addEventListener('visibilitychange',tick);
@@ -135,6 +138,13 @@ const t12=m=>((Math.floor(m/60)+11)%12+1)+':'+String(m%60).padStart(2,'0');
 function expected(){const n=$('who').value,leave=PEOPLE[n];const m=clock();
   if(leave!=null)return m<leave?'house':'venue';
   return m>=945?'venue':null;}
+const LABELS={740:"the groom's party leaves",765:"leave the house",825:"leave for the venue",840:"informal family photos",860:"wedding party photos",885:"formal family photos",910:"head to the venue",920:"friend photos",930:"head to the barn"};
+function label(n,t){
+  if(n==="Jeff"&&t===740)return "drive the groom's party";
+  if(t===885&&(n==="Erik"||n==="Jan"))return "drive Debra & Paul (one of you)";
+  if(t===885&&(n==="Debra"||n==="Paul"))return "ride to the venue";
+  return LABELS[t];
+}
 function personalize(){
   const n=$('who').value;
   put('who',n);
@@ -143,8 +153,9 @@ function personalize(){
   GROUPS.forEach(g=>{if(g.who.includes(n))g.times.forEach(t=>mine.add(t))});
   document.querySelectorAll('[data-t]').forEach(e=>e.classList.toggle('you',mine.has(+e.dataset.t)));
   const next=[...mine].sort((a,b)=>a-b).find(t=>t>=clock());
-  const msg=!n?'':next?`${n}, your next time is ${t12(next)}.`:`${n}, no more lines list you by name. Check the schedule below.`;
+  const msg=!n?'':next?`${n}, next for you: ${label(n,next)} at ${t12(next)}.`:`${n}, no more lines list you by name. Check the schedule below.`;
   if($('mine').textContent!==msg)$('mine').textContent=msg;
+  window.myTimes=mine;tick();
 }
 function miles(a,b){const r=Math.PI/180,x=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2;return 7917.5*Math.asin(Math.sqrt(x))}
 $('check').onclick=()=>{
