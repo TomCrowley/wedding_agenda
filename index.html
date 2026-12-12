@@ -40,29 +40,35 @@ li small{display:block;font-size:14px;font-style:italic;font-weight:400}
 <style>
 #nowbar{position:sticky;top:8px;z-index:2;background:var(--blue);color:#fff;border-radius:8px;padding:8px 12px;margin-top:12px;text-align:center;font-size:15px}
 .now{background:#ffe59a;border-radius:6px;box-shadow:0 0 0 3px var(--rust);padding:4px 6px}
-.now::before{content:"★ NOW";display:block;color:var(--rust);font:400 13px Rye,Georgia,serif}
-.past{opacity:.5}
+.now::before{content:"★ NOW";content:"★ NOW" / "Now";display:block;color:var(--rust);font:400 13px Rye,Georgia,serif}
+.past,.past small,.photos .past b{color:#6b5949}
+.past::before{content:"✓ Done";display:block;font-size:13px}
 </style>
 <style>
 #me{margin-top:14px;border:2px solid var(--tan);border-radius:8px;padding:12px;background:#fffaf0}
 #me select,#me button,#me a.btn{font:600 15px Lora,Georgia,serif;padding:9px 10px;border-radius:6px;border:1px solid var(--rust);background:#fff;color:var(--ink)}
 #me select{width:100%}
 #me button{background:var(--rust);color:#fff;width:100%;margin-top:8px}
-#me label{display:inline-block;margin:6px 10px 0 0;font-size:14px}
+#me fieldset{border:0;margin:8px 0 0;padding:0}
+#me legend{font-size:14px;padding:0}
+#me label{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-right:14px;font-size:14px}
+#me input{width:20px;height:20px;accent-color:var(--rust)}
+#me select,#me button,#me a.btn{min-height:44px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 #me a.btn{display:inline-block;text-decoration:none;margin:8px 6px 0 0}
 #mine,#where{margin:8px 0 0;font-weight:600}
 .you{border-right:5px solid var(--blue);padding-right:8px}
-.you::after{content:"🤠 That's you";display:block;color:var(--blue);font-size:13px}
+.you::after{content:"🤠 That's you";content:"🤠 That's you" / "That's you";display:block;color:var(--blue);font-size:13px}
 </style>
 <section id="me">
 <select id="who" aria-label="Who are you?"><option value="">Howdy! Who are you?</option></select>
-<div id="groups"></div>
-<p id="mine"></p>
+<fieldset id="groups"><legend>I'm also in:</legend></fieldset>
+<p id="mine" aria-live="polite"></p>
 <button id="check" type="button">📍 Am I in the right place?</button>
 <p id="where" role="status"></p>
 <a class="btn" href="https://maps.app.goo.gl/f7A3qzQ6rd3Fsv4Z9?g_st=ic">Map: House</a><a class="btn" href="https://maps.app.goo.gl/yVTPhQm53VaGjnJD6?g_st=ic">Map: Venue</a>
 </section>
-<div id="nowbar" role="status"></div>
+<div id="nowbar"></div>
 <ol>
 <li><time>~12:20</time><div><p data-t="740">Groom's Party Leaves; Jeff Drives &amp; Returns<small>(Cole, Ethan, Logan Ash)</small></p></div></li>
 <li><time>~12:45</time><div><p data-t="765">Jen, Christie, Mel, Jeff Leave<small>(Jeff goes to Milk &amp; Honey &amp; Returns to Venue)</small></p></div></li>
@@ -78,7 +84,7 @@ li small{display:block;font-size:14px;font-style:italic;font-weight:400}
 footer{border-top:2px dotted var(--tan);padding-top:8px;text-align:center}
 footer svg{width:100%;max-width:360px;height:80px}
 </style>
-<footer><svg id="bb" viewBox="0 0 360 80" aria-label="Bluebonnets"></svg></footer>
+<footer><svg id="bb" viewBox="0 0 360 80" role="img" aria-label="Bluebonnets"></svg></footer>
 </main>
 <script>
 const s=document.getElementById('bb');let h='';
@@ -135,7 +141,8 @@ function personalize(){
   if(on.includes('party')||on.includes('elder'))mine.delete(945);
   document.querySelectorAll('[data-t]').forEach(e=>e.classList.toggle('you',mine.has(+e.dataset.t)));
   const next=[...mine].sort((a,b)=>a-b).find(t=>t>=clock());
-  $('mine').textContent=!n?'':next?`${n}, your next time is ${t12(next)}.`:`${n}, that's all your listed times. Enjoy the party!`;
+  const msg=!n?'':next?`${n}, your next time is ${t12(next)}.`:`${n}, that's all your listed times. Enjoy the party!`;
+  if($('mine').textContent!==msg)$('mine').textContent=msg;
 }
 function miles(a,b){const r=Math.PI/180,x=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2;return 7917.5*Math.asin(Math.sqrt(x))}
 $('check').onclick=()=>{
