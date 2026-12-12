@@ -55,7 +55,8 @@ li small{display:block;font-size:14px;font-style:italic;font-weight:400}
 #me input{width:20px;height:20px;accent-color:var(--rust)}
 #me select,#me button,#me a.btn{min-height:44px}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-#me a.btn{display:inline-block;text-decoration:none;margin:8px 6px 0 0}
+.maps{margin:4px 0 0}.maps b{display:inline-block;min-width:60px}
+#me a.btn{display:inline-flex;align-items:center;text-decoration:none;margin:8px 6px 0 0}
 #mine,#where{margin:8px 0 0;font-weight:600}
 .you{border-right:5px solid var(--blue);padding-right:8px}
 .you::after{content:"🤠 That's you";content:"🤠 That's you" / "That's you";display:block;color:var(--blue);font-size:13px}
@@ -66,7 +67,8 @@ li small{display:block;font-size:14px;font-style:italic;font-weight:400}
 <p id="mine" aria-live="polite"></p>
 <button id="check" type="button">📍 Am I in the right place?</button>
 <p id="where" role="status"></p>
-<a class="btn" href="https://maps.app.goo.gl/f7A3qzQ6rd3Fsv4Z9?g_st=ic">Map: House</a><a class="btn" href="https://maps.app.goo.gl/yVTPhQm53VaGjnJD6?g_st=ic">Map: Venue</a>
+<p class="maps"><b>House:</b> <a class="btn" href="https://maps.app.goo.gl/f7A3qzQ6rd3Fsv4Z9?g_st=ic" aria-label="Google map to the house">Google</a><a class="btn" href="https://maps.apple.com/?daddr=30.225963,-98.002953" aria-label="Apple map to the house">Apple</a><a class="btn" href="https://waze.com/ul?ll=30.225963,-98.002953&amp;navigate=yes" aria-label="Waze map to the house">Waze</a></p>
+<p class="maps"><b>Venue:</b> <a class="btn" href="https://maps.app.goo.gl/yVTPhQm53VaGjnJD6?g_st=ic" aria-label="Google map to the venue">Google</a><a class="btn" href="https://maps.apple.com/?daddr=30.229813,-97.976484" aria-label="Apple map to the venue">Apple</a><a class="btn" href="https://waze.com/ul?ll=30.229813,-97.976484&amp;navigate=yes" aria-label="Waze map to the venue">Waze</a></p>
 </section>
 <div id="nowbar"></div>
 <ol>
